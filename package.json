@@ -1,0 +1,28 @@
+{
+  "name": "human-sdd",
+  "version": "0.0.1",
+  "description": "Human-Main SDD(Spec-Driven Development)",
+  "keywords": [
+    "ssd",
+    "cli"
+  ],
+  "homepage": "https://github.com/Perpetuactivity/human-sdd#readme",
+  "bugs": {
+    "url": "https://github.com/Perpetuactivity/human-sdd/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Perpetuactivity/human-sdd.git"
+  },
+  "license": "MIT",
+  "author": "liverHawk",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "test"
+  },
+  "volta": {
+    "node": "24.11.1",
+    "npm": "11.6.3"
+  }
+}
