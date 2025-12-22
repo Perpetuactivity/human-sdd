@@ -1,8 +1,8 @@
-import { intro, outro, isCancel, cancel, text, select, multiselect, group, tasks, log, groupMultiselect, spinner } from '@clack/prompts';
+import { intro, outro, isCancel, cancel, text, select, multiselect, group, tasks, log, groupMultiselect, spinner, confirm } from '@clack/prompts';
 import color from 'picocolors';
+import { platform } from 'os';
 
-intro(`create-my-app`);
-
+intro(`Human-Main SDD in ${platform}`);
 
 const value = await text({
   message: 'What is the meaning of life?',
@@ -14,45 +14,50 @@ if (isCancel(value)) {
   process.exit(0);
 }
 
-import { confirm } from '@clack/prompts';
-
 const shouldContinue = await confirm({
-  message: 'Do you want to continue?',
+  message: 'This is not AI-First Development. Do you want to continue?',
 });
 
-const projectType = await select({
-  message: 'Pick a project type.',
+if (!shouldContinue) {
+  cancel('Operation cancelled.');
+  process.exit(0);
+}
+
+const agentType = await select({
+  message: 'Pick an agent type.',
   options: [
-    { value: 'ts', label: 'TypeScript' },
-    { value: 'js', label: 'JavaScript', disabled: true },
-    { value: 'coffee', label: 'CoffeeScript', hint: 'oh no' },
+    // { value: 'copilot', label: 'GitHub Copilot' },
+    { value: 'cursor', label: 'Cursor' },
+    // { value: 'cline', label: 'Cline' },
+    // { value: 'tabnine', label: 'Tabnine' },
+    // { value: 'claude-code', label: 'Claude Code' },
+    // { value: 'codex-cli', label: 'CodeX CLI' },
+    // { value: 'windsurf', label: 'Windsurf' },
+    // { value: 'kiro', label: 'Kiro' },
+    // { value: 'antigravity', label: 'Antigravity' },
+    // { value: 'qoder', label: 'Qoder' },
+    // { value: 'others', label: 'others' },
   ],
 });
 
-const additionalTools = await multiselect({
-  message: 'Select additional tools.',
-  options: [
-    { value: 'eslint', label: 'ESLint', hint: 'recommended' },
-    { value: 'prettier', label: 'Prettier', disabled: true },
-    { value: 'gh-action', label: 'GitHub Action' },
-  ],
-  required: false,
-});
-
-const basket = await groupMultiselect({
-  message: 'Select your favorite fruits and vegetables:',
+const installCommand = await groupMultiselect({
+  message: 'Select install command.',
   options: {
-    fruits: [
-      { value: 'apple', label: 'apple' },
-      { value: 'banana', label: 'banana' },
-      { value: 'cherry', label: 'cherry' },
-    ],
-    vegetables: [
-      { value: 'carrot', label: 'carrot' },
-      { value: 'spinach', label: 'spinach' },
-      { value: 'potato', label: 'potato' },
+    all: [
+      { value: 'implementation', label: 'create-implementation' },
+      { value: 'specifications', label: 'create-specifications' },
+      { value: 'restriction', label: 'create-restriction' },
+      { value: 'overall-task', label: 'create-overall-task' },
+      { value: 'action-task', label: 'create-action-task' },
+      { value: 'task-completion-status-check', label: 'task-completion-status-check' },
+      { value: 'code-review', label: 'code-review' },
     ]
   }
+})
+
+const installPath = await text({
+  message: 'Enter the install path.',
+  placeholder: 'Enter the install path.',
 });
 
 const s = spinner();
@@ -60,29 +65,6 @@ s.start('Installing via npm');
 // Do installation here
 s.stop('Installed via npm');
 
-const grouping = await group(
-  {
-    name: () => text({ message: 'What is your name?' }),
-    age: () => text({ message: 'What is your age?' }),
-    color: ({ results }) =>
-      multiselect({
-        message: `What is your favorite color ${results.name}?`,
-        options: [
-          { value: 'red', label: 'Red' },
-          { value: 'green', label: 'Green' },
-          { value: 'blue', label: 'Blue' },
-        ],
-      }),
-  },
-  {
-    // On Cancel callback that wraps the group
-    // So if the user cancels one of the prompts in the group this function will be called
-    onCancel: ({ results }) => {
-      cancel('Operation cancelled.');
-      process.exit(0);
-    },
-  }
-);
 
 // console.log(group.name, group.age, group.color);
 
